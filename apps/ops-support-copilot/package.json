@@ -5,6 +5,11 @@
   "nx": {
     "sourceRoot": "apps/ops-support-copilot/src"
   },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
     "next": "~16.4.1",
     "react": "^19.0.0",

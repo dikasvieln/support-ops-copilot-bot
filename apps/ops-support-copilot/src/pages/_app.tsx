@@ -6,7 +6,7 @@ function CustomApp({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
-        <title>Welcome to !</title>
+        <title>Support Ops | Copilot</title>
       </Head>
       <main className="app">
         <Component {...pageProps} />
