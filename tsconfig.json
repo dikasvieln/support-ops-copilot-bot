@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/ops-support-copilot-e2e"
+    },
+    {
+      "path": "./apps/ops-support-copilot"
+    }
+  ]
+}

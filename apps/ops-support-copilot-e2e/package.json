@@ -1,0 +1,10 @@
+{
+  "name": "@ops-support-copilot/ops-support-copilot-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@ops-support-copilot/ops-support-copilot"
+    ]
+  }
+}
