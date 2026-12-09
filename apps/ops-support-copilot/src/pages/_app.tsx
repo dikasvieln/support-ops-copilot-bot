@@ -1,17 +1,25 @@
 import { AppProps } from 'next/app';
 import Head from 'next/head';
-import './styles.css';
+import { CssBaseline, ThemeProvider } from '@mui/material';
+import { AppCacheProvider } from '@mui/material-nextjs/v16-pagesRouter';
+import theme from '../styles/theme';
+import '../styles/index.scss';
 
-function CustomApp({ Component, pageProps }: AppProps) {
+function CustomApp(props: AppProps) {
+  const { Component, pageProps } = props;
+
   return (
-    <>
-      <Head>
-        <title>Support Ops | Copilot</title>
-      </Head>
-      <main className="app">
-        <Component {...pageProps} />
-      </main>
-    </>
+    <AppCacheProvider {...props}>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Head>
+          <title>Support Ops | Copilot</title>
+        </Head>
+        <main className="app">
+          <Component {...pageProps} />
+        </main>
+      </ThemeProvider>
+    </AppCacheProvider>
   );
 }
 
