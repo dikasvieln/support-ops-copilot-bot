@@ -71,7 +71,7 @@ describe('RegisterPage', () => {
     expect(screen.getByLabelText(/full name/i)).toBeTruthy();
     expect(screen.getByLabelText(/work email/i)).toBeTruthy();
     expect(screen.getByLabelText(/^password$/i)).toBeTruthy();
-    expect(screen.getByLabelText(/confirm password/i)).toBeTruthy();
+    expect(screen.getByLabelText(/^confirm password$/i)).toBeTruthy();
     expect(
       screen.getByRole('link', { name: /^sign in$/i }).getAttribute('href')
     ).toBe('/login');
@@ -89,7 +89,7 @@ describe('RegisterPage', () => {
     fireEvent.change(screen.getByLabelText(/^password$/i), {
       target: { value: 'short' },
     });
-    fireEvent.change(screen.getByLabelText(/confirm password/i), {
+    fireEvent.change(screen.getByLabelText(/^confirm password$/i), {
       target: { value: 'different' },
     });
     fireEvent.click(screen.getByRole('button', { name: /create account/i }));
@@ -102,7 +102,7 @@ describe('RegisterPage', () => {
     fireEvent.change(screen.getByLabelText(/^password$/i), {
       target: { value: 'strongpass123' },
     });
-    fireEvent.change(screen.getByLabelText(/confirm password/i), {
+    fireEvent.change(screen.getByLabelText(/^confirm password$/i), {
       target: { value: 'strongpass123' },
     });
     fireEvent.click(screen.getByRole('button', { name: /create account/i }));
@@ -117,7 +117,7 @@ describe('RegisterPage', () => {
       /^password$/i
     ) as HTMLInputElement;
     const confirmInput = screen.getByLabelText(
-      /confirm password/i
+      /^confirm password$/i
     ) as HTMLInputElement;
 
     fireEvent.click(screen.getByRole('button', { name: /^show password$/i }));

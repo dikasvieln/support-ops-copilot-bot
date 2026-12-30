@@ -48,6 +48,11 @@ Thumbs.db
 .next
 out
 
+# Environment files
+.env
+.env*.local
+!.env.example
+
 test-output
 vitest.config.*.timestamp*
 .vitest
