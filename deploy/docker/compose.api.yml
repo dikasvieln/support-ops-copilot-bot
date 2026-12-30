@@ -1,0 +1,57 @@
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/api.Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      # Local development defaults only; override via environment or .env
+      DATABASE_URL: ${DATABASE_URL:-postgresql://support_ops:local_only@postgres:5432/support_ops}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  postgres:
+    image: pgvector/pgvector:pg14
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-support_ops}
+      POSTGRES_USER: ${POSTGRES_USER:-support_ops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres14_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-support_ops} -d ${POSTGRES_DB:-support_ops}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres14_data:
+  redis_data:
